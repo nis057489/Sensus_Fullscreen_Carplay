@@ -1,0 +1,32 @@
+name: Idea or request
+description: Something that CarPlay Full could do, or do better
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look through the [open ideas](https://github.com/nis057489/Sensus_Fullscreen_Carplay/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement) first. One idea for each issue, please.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help with?
+      description: What you do today instead, and when it bothers you.
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Car, model year and IHU version
+      description: If it matters for the idea.
+      placeholder: XC60, 2020, IHU 3.2
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Pictures, or another app that does it already.

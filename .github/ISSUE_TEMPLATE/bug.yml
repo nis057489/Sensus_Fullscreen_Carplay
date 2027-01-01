@@ -1,0 +1,84 @@
+name: Something does not work
+description: A fault in CarPlay Full, such as a map that goes away or a picture that stays black
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look through the [open faults](https://github.com/nis057489/Sensus_Fullscreen_Carplay/issues?q=is%3Aissue+is%3Aopen+label%3Abug) first. If yours is there, add what you saw as a comment.
+        The README has help for [common problems](https://github.com/nis057489/Sensus_Fullscreen_Carplay#if-something-goes-wrong).
+        Does the app say that your car's CarPlay program is not known? Then use the form **My car is not supported**.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do before it happened?
+      description: Step by step, from starting the car or connecting the iPhone. Say so if there was a call, the reversing camera or a message of the car just before.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often does it happen?
+      options: ["Every time", "Often", "Now and then", "Seen once"]
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Car, model year and market
+      placeholder: XC60 T5, 2020, Europe
+    validations:
+      required: true
+  - type: dropdown
+    id: ihu
+    attributes:
+      label: IHU version
+      description: In Homebrew, tap the "i" at the top right.
+      options: ["3.0", "3.1", "3.2", "I don't know"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of CarPlay Full
+      description: If it worked in an earlier version, add which one.
+      placeholder: 0.8.9
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: iPhone and iOS version
+      placeholder: iPhone 15, iOS 27.2.1
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How was the iPhone connected?
+      options: ["Cable", "Wireless adapter", "It happens with both", "No iPhone was connected"]
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: Wireless adapter and its firmware
+      description: Only if you used one.
+      placeholder: Carlinkit Mini Ultra 3, 26060818.7115.2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and photos
+      description: |
+        Without logs we can often only guess. Make a folder named `CarPlay-logs` on a USB stick and plug it in with the app open, soon after it happened: the app copies its last three logs there. Drop them here, and say at what time it happened.
+        Hide anything private in photos, such as addresses on the map.
