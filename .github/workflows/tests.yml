@@ -84,6 +84,8 @@ jobs:
         with:
           name: build
           path: build
+      - run: python3 tools/translations.py   # fails for a broken file, not for a missing text
+      - run: python3 tests/test_languages.py
       - run: python3 tests/test_page.py      # in the Qt that the unit has
 
   tests:                             # one result for all of them

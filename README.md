@@ -44,6 +44,10 @@ After that, just open the app.
 
 Unplug the iPhone and open the app. If it is in its tile, tap **Map and two fingers** there. Changes take effect when you connect the iPhone again.
 
+### Language
+
+CarPlay Full is in English, German, Polish and Chinese. It follows the language chosen in Homebrew under **Settings > Language**, or else the one the car reports. Corrections and new languages are welcome: see [translating](docs/translating.md).
+
 <a id="the-map-on-the-driver-display-experiment"></a>
 ### Map on the driver display
 
@@ -108,6 +112,8 @@ To run the tests on a PC:
 pip install "unicorn>=2"
 python carplay-core/build.py --app .
 python carplay-core/build.py --app . --fake30
+python tools/translations.py
+python tests/test_languages.py
 python tests/test_page.py
 python tests/unit.py
 ```

@@ -1,0 +1,4 @@
+# Texts in the source that need no translation (tools/translations.py): names, and what is never drawn
+CarPlay
+Switch
+Says

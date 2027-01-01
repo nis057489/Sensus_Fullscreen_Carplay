@@ -10,6 +10,6 @@ Rectangle {
     signal tapped()
     radius: 18
     color: press.pressed ? T.primaryDown : on ? T.primary : T.quiet
-    Text { anchors.centerIn: parent; text: key.label; color: T.onPrimary; font.pixelSize: key.size }
+    Text { anchors.centerIn: parent; text: tr(key.label); color: T.onPrimary; font.pixelSize: key.size }
     MouseArea { id: press; anchors.fill: parent; onClicked: key.tapped() }
 }

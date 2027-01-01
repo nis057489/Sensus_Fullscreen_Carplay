@@ -12,6 +12,7 @@
 // the map for the driver display is not asked about, as it is new there: it can be chosen like the two fingers.
 import QtQuick 2.0
 import "Theme.js" as T
+import "Words.js" as Words
 
 Item {
     id: plane
@@ -52,6 +53,29 @@ Item {
     property bool showing: shown && live === 2 && (full || !under)
     property bool away: under === 1 && !full && way !== "opening"      // on the home screen of an IHU 3.0, where there is no picture
 
+    // ---- the language: the one that was chosen in Homebrew, else the unit's, else English ----
+    // The page can read a file but not keep a choice of its own: writing one from here hangs Qt 5.1.0. 0x000000C1 is Homebrew's folder, beside this
+    // app's, and `language` there is empty or missing for "Automatic". NOT seen in a car yet
+    property string language: "en"
+    property var dictionary: null                 // its file, null for English
+    property var spoken: { var q = Qt.locale(); return [].slice.call(q.uiLanguages || []).concat(q.name) }
+    function tr(text) { return dictionary ? Words.say(dictionary, text) : text }
+    function read(file, then) {                   // then("") if it is not there
+        var x = new XMLHttpRequest()
+        x.onreadystatechange = function () { if (x.readyState === 4) then(x.responseText) }
+        x.open("GET", Qt.resolvedUrl(file)); x.send()
+    }
+    function findLanguage() {
+        read("../../../0x000000C1/data/language", function (chosen) {
+            var id = Words.pick(chosen ? [chosen] : spoken)
+            if (id === language) return
+            language = id
+            if (id === "en") dictionary = null
+            else read("lang/" + id + ".json", function (text) { if (language === id) dictionary = text ? JSON.parse(text) : null })
+        })
+    }
+    Component.onCompleted: findLanguage()
+
     // ---- the first start: CarPlay waits for the answer, as this page is not to be seen beside it ----
     // That it was answered has to outlast the app, and only the core can keep something: dimChip, which means nothing while the map is off. So "off,
     // and the video chip" is an answer, and "off, and the processor" is how it is when nobody has been asked. dimBest() sets it right again.
@@ -81,7 +105,7 @@ Item {
         if (layoutState === 4) fresh = false
         else if (layoutState === 3 && fresh) open()
     }
-    onShownChanged: if (shown) goLive.restart(); else { goLive.stop(); command(2, 0) }
+    onShownChanged: if (shown) { goLive.restart(); findLanguage() } else { goLive.stop(); command(2, 0) }
     onCarChanged: {
         if (car !== 2) return
         if (steps) question = "done"              // the iPhone has just come: that was the last step
@@ -194,7 +218,7 @@ Item {
             Text {
                 objectName: "says"
                 width: parent.width; horizontalAlignment: Text.AlignHCenter
-                text: plane.says; color: T.text; font.pixelSize: 32; wrapMode: Text.WordWrap
+                text: plane.tr(plane.says); color: T.text; font.pixelSize: 32; wrapMode: Text.WordWrap
             }
             Key {                                  // only where it does not go on by itself
                 objectName: "again"
@@ -216,12 +240,12 @@ Item {
             anchors.centerIn: parent
             width: parent.width - 96
             spacing: 32
-            Text { width: parent.width; text: "Show the iPhone's map on the driver display?"; color: T.text; font.pixelSize: 40; wrapMode: Text.WordWrap }
-            Text { width: parent.width; text: "It appears between the gauges, behind the steering wheel, while CarPlay stays on this screen."; color: T.text; font.pixelSize: 28; wrapMode: Text.WordWrap }
-            Text { width: parent.width; text: "This is still an experiment. It may stutter, freeze or stop CarPlay, and this screen may restart."; color: T.text2; font.pixelSize: 28; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: plane.tr("Show the iPhone's map on the driver display?"); color: T.text; font.pixelSize: 40; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: plane.tr("It appears between the gauges, behind the steering wheel, while CarPlay stays on this screen."); color: T.text; font.pixelSize: 28; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: plane.tr("This is still an experiment. It may stutter, freeze or stop CarPlay, and this screen may restart."); color: T.text2; font.pixelSize: 28; wrapMode: Text.WordWrap }
             Key { objectName: "askYes"; width: parent.width; height: 110; size: 36; label: "Turn it on"; onTapped: { plane.question = "steps"; plane.dimBest() } }
             Key { objectName: "askNo"; width: parent.width; height: 110; size: 36; on: false; label: "Leave it off"; onTapped: { plane.dimOff(); plane.goOn() } }
-            Text { width: parent.width; text: "To change it later, unplug the iPhone and open this app."; color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: plane.tr("To change it later, unplug the iPhone and open this app."); color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
         }
 
         Column {
@@ -230,10 +254,10 @@ Item {
             anchors.centerIn: parent
             width: parent.width - 96
             spacing: 32
-            Text { width: parent.width; text: "It is on. Two things are left to do:"; color: T.text; font.pixelSize: 40; wrapMode: Text.WordWrap }
-            Text { width: parent.width; text: "1.  In the car's Settings, open My Car, Displays, Driver Display Information, and choose Show Map."; color: T.text; font.pixelSize: 30; wrapMode: Text.WordWrap }
-            Text { objectName: "step2"; width: parent.width; text: plane.car === 2 ? "2.  Unplug the iPhone and connect it again." : "2.  Connect the iPhone."; color: T.text; font.pixelSize: 30; wrapMode: Text.WordWrap }
-            Text { width: parent.width; text: "Start no route in the car's own navigation: that ends the iPhone's."; color: T.text2; font.pixelSize: 28; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: plane.tr("It is on. Two things are left to do:"); color: T.text; font.pixelSize: 40; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: plane.tr("1.  In the car's Settings, open My Car, Displays, Driver Display Information, and choose Show Map."); color: T.text; font.pixelSize: 30; wrapMode: Text.WordWrap }
+            Text { objectName: "step2"; width: parent.width; text: plane.tr(plane.car === 2 ? "2.  Unplug the iPhone and connect it again." : "2.  Connect the iPhone."); color: T.text; font.pixelSize: 30; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: plane.tr("Start no route in the car's own navigation: that ends the iPhone's."); color: T.text2; font.pixelSize: 28; wrapMode: Text.WordWrap }
             Key { objectName: "stepsDone"; width: parent.width; height: 110; size: 36; label: "Done"; onTapped: plane.goOn() }
         }
 
@@ -283,7 +307,7 @@ Item {
                     visible: plane.mapShow !== 2
                     width: (parent.width - 24) / 2
                     spacing: 8
-                    Text { text: "Zoom"; color: T.text; font.pixelSize: 28 }
+                    Text { text: plane.tr("Zoom"); color: T.text; font.pixelSize: 28 }
                     Item {
                         width: parent.width; height: 72
                         Key { objectName: "further"; width: 100; height: 72; label: "\u2212"; on: plane.mapZoom > -5; onTapped: if (on) plane.command(10, plane.mapZoom - 1) }
@@ -296,7 +320,7 @@ Item {
                     }
                 }
             }
-            Text { width: parent.width; text: "A thinner border makes the turns and their text smaller too, from the next time the iPhone connects. Made for Apple Maps. Google Maps may ignore all but the zoom, Waze has no zoom."; color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: plane.tr("A thinner border makes the turns and their text smaller too, from the next time the iPhone connects. Made for Apple Maps. Google Maps may ignore all but the zoom, Waze has no zoom."); color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
             Key { objectName: "lookDone"; width: parent.width; height: 96; size: 32; label: "Done"; onTapped: plane.looking = false }
         }
 
@@ -316,7 +340,7 @@ Item {
             anchors.bottom: parent.bottom; anchors.bottomMargin: 36
             visible: plane.full && plane.showing && plane.pictureHeight > 0 && plane.pictureHeight < 600
             color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap
-            text: "For the full size, unplug the iPhone and connect it again. If it stays small, restart the screen without the iPhone."
+            text: plane.tr("For the full size, unplug the iPhone and connect it again. If it stays small, restart the screen without the iPhone.")
         }
         MouseArea {
             objectName: "touch"

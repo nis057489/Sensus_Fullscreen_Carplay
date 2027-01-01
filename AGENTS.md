@@ -20,6 +20,7 @@ written. If the code already there breaks a rule somewhere, that does not allow 
 | Something that follows from that | A binding, not a property that several handlers set | `large`, `shown`, `showing` |
 | Telling the core something | `command(what, value)`, with its number explained at the signal | `command` in `main.qml` |
 | What the page says | One list of cases, the most important first, each with one plain sentence that says what to do | `says` in `main.qml` |
+| A text | In English, with `tr()` where it is drawn. `Key`, `Pick` and `Choice` do that themselves. See [docs/translating.md](docs/translating.md) | `says` in `main.qml` |
 | On or off | `Choice` | `qml/Choice.qml` |
 | One of a few | `Pick`, with its names in a list | `qml/Pick.qml` |
 | A button | `Key` | `qml/Key.qml` |
@@ -39,7 +40,7 @@ written. If the code already there breaks a rule somewhere, that does not allow 
 All of this is required:
 
 1. `python carplay-core/build.py --app .` and the same with `--fake30` build.
-2. `python tests/test_page.py` passes, without a warning from Qt. A fix comes with a check that fails without it.
+2. `python tests/test_page.py` and `python tests/test_languages.py` pass, without a warning from Qt. A fix comes with a check that fails without it.
 3. You have looked at the page in a screenshot (`python tests/test_page.py folder`) if it looks different now.
 4. You have read your whole diff once more against each rule, and put right what did not hold.
 5. One change for each commit. A pull request that needs one in CarPlay Core says so in its first line, and says what was tried in a car, or that nothing was.

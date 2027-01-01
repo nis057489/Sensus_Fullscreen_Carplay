@@ -41,7 +41,7 @@ static QJsonObject tree(QQuickItem *item)              // what is to be seen of 
 {
     QJsonObject o; QRectF r = item->mapRectToScene(item->boundingRect()); QJsonArray at, children;
     at.append(r.x()); at.append(r.y()); at.append(r.width()); at.append(r.height()); o["rect"] = at;
-    for (const char *name : { "text", "label", "contentWidth", "truncated" }) o[name] = json(item->property(name));
+    for (const char *name : { "text", "label", "size", "contentWidth", "contentHeight", "truncated" }) if (item->property(name).isValid()) o[name] = json(item->property(name));
     for (QQuickItem *child : item->childItems()) if (child->isVisible()) children.append(tree(child));
     o["children"] = children;
     return o;

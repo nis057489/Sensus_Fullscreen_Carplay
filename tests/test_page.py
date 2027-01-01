@@ -9,6 +9,7 @@ import sys
 
 sys.dont_write_bytecode = True
 from qt51 import Page  # noqa: E402
+from room import room  # noqa: E402
 
 PKG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "build", "pkg")
 SHOTS = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else None
@@ -36,24 +37,9 @@ def place(state):
 
 
 def look(name):
-    """a screenshot, and whether every visible text and button is inside the app's place and clear of the others"""
-    areas, box = [], part("box").tree()
-    x, y, w, h = box["rect"]
-
-    def walk(item):
-        text = item.get("text") or item.get("label")
-        if text:
-            l, t, r, b = item["rect"][0], item["rect"][1], item["rect"][0] + min(item["rect"][2], item.get("contentWidth") or item["rect"][2]), item["rect"][1] + item["rect"][3]
-            check("%s: inside: %s" % (name, text), x <= l and y <= t and r <= x + w and b <= y + h and not item.get("truncated"), (l, t, r, b))
-            areas.append((l, t, r, b, text))
-        if not item.get("label"):
-            for child in item["children"]:
-                walk(child)
-    walk(box)
-    for i, a in enumerate(areas):
-        for b in areas[i + 1:]:
-            if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
-                check("%s: '%s' and '%s' are apart" % (name, a[4], b[4]), False, (a, b))
+    """a screenshot, and whether every visible text has its place"""
+    wrong = room(part("box").tree())[1]
+    check("%s: every text has its place" % name, not wrong, wrong)
     if SHOTS:
         os.makedirs(SHOTS, exist_ok=True)
         page.ask("grab", file=os.path.join(SHOTS, name + ".png"))

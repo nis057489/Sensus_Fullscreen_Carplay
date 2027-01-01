@@ -14,7 +14,7 @@ Column {
         objectName: choice.name + "Switch"
         property bool on: choice.on
         width: parent.width; height: 72
-        Text { anchors.verticalCenter: parent.verticalCenter; text: choice.label; color: T.text; font.pixelSize: 28 }
+        Text { anchors.verticalCenter: parent.verticalCenter; text: tr(choice.label); color: T.text; font.pixelSize: 28 }
         Rectangle {
             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
             width: 112; height: 60; radius: 30
@@ -31,6 +31,6 @@ Column {
     Text {
         objectName: choice.name + "Says"
         width: parent.width; height: 60
-        text: choice.says; color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap
+        text: tr(choice.says); color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap
     }
 }
