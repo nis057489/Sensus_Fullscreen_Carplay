@@ -1,0 +1,80 @@
+name: Car test report
+description: Tell us how CarPlay Full runs in your car, whether all of it works or not
+title: "[Car Test Report] "
+labels: ["car test report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying it. Short answers are fine, and so is "not tried". Please test while parked.
+        Does the app say that your car's CarPlay program is not known? Then use the form **My car is not supported**.
+  - type: input
+    id: car
+    attributes:
+      label: Car, model year and market
+      placeholder: XC60 T5, 2020, Europe
+    validations:
+      required: true
+  - type: dropdown
+    id: ihu
+    attributes:
+      label: IHU version
+      description: In Homebrew, tap the "i" at the top right.
+      options: ["3.0", "3.1", "3.2", "I don't know"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of CarPlay Full
+      placeholder: 0.8.9
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: iPhone and iOS version
+      placeholder: iPhone 15, iOS 27.2.1
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How was the iPhone connected?
+      options: ["Cable", "Wireless adapter", "Both, one after the other"]
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: Wireless adapter and its firmware
+      description: Only if you used one.
+      placeholder: Carlinkit Mini Ultra 3, 26060818.7115.2
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      description: Tick only what you tried and saw working.
+      options:
+        - label: CarPlay in full view
+        - label: The iPhone's map on the driver display
+        - label: CarPlay comes back after the reversing camera
+        - label: The map on the driver display comes back after the reversing camera
+        - label: Music
+        - label: Phone calls
+        - label: Two fingers, to zoom
+        - label: The car's own CarPlay, after this app was closed and the iPhone connected again
+  - type: textarea
+    id: problems
+    attributes:
+      label: What does not work, and what was not tried?
+      description: For a problem, say what you did, what you saw, and how often it happened. If it worked in an earlier version, say in which one.
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Photos, logs and anything else
+      description: |
+        For the logs, make a folder named `CarPlay-logs` on a USB stick, plug it in with the app open, and drop the files here.
+        Hide anything private in photos, such as addresses on the map.
