@@ -48,6 +48,10 @@ Unplug the iPhone and open the app. If it is in its tile, tap **Map and two fing
 
 CarPlay Full is in English, German, Polish and Chinese. It follows the language chosen in Homebrew under **Settings > Language**, or else the one the car reports. Corrections and new languages are welcome: see [translating](docs/translating.md).
 
+| Deutsch | Polski | 简体中文 | 繁體中文 |
+|---|---|---|---|
+| ![The settings in German](docs/settings-de.png) | ![The settings in Polish](docs/settings-pl.png) | ![The settings in Simplified Chinese](docs/settings-zh-Hans.png) | ![The settings in Traditional Chinese](docs/settings-zh-Hant.png) |
+
 <a id="the-map-on-the-driver-display-experiment"></a>
 ### Map on the driver display
 
