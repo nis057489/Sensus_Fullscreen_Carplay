@@ -50,31 +50,33 @@ Item {
     property bool full: layoutState === 4
     property bool shown: layoutState === 3 || layoutState === 4      // not by way of `full`, which may be a moment behind
     property bool showing: shown && live === 2 && (full || !under)
-    property bool away: under === 1 && !full && !opening      // on the home screen of an IHU 3.0, where there is no picture
+    property bool away: under === 1 && !full && way !== "opening"      // on the home screen of an IHU 3.0, where there is no picture
 
     // ---- the first start: CarPlay waits for the answer, as this page is not to be seen beside it ----
     // That it was answered has to outlast the app, and only the core can keep something: dimChip, which means nothing while the map is off. So "off,
     // and the video chip" is an answer, and "off, and the processor" is how it is when nobody has been asked. dimBest() sets it right again.
-    property bool answered: false                 // since the program started; the core tells of it a moment later
-    property bool steps: false                    // the answer was yes: what is left to do is shown
-    property bool unasked: !under && !answered && dim === 0 && dimRate === 0 && dimChip === 0
+    // "open": not answered since the program started, and only `dimChip` and the like say whether it ever was. "steps": the answer was yes, and what is
+    // left to do is shown. "done": answered, which the core tells of a moment later
+    property string question: "open"
+    property bool steps: question === "steps"
+    property bool unasked: !under && question === "open" && dim === 0 && dimRate === 0 && dimChip === 0
     property bool waits: unasked || steps
     property bool setup: waits && car > 0 && live < 1
-    function dimOff() { answered = true; command(5, 1); command(4, 0) }
-    function goOn() { steps = false; if (shown) goLive.restart() }
+    function dimOff() { question = "done"; command(5, 1); command(4, 0) }
+    function goOn() { question = "done"; if (shown) goLive.restart() }
 
     // ---- by itself: CarPlay in the tile and in full view, and the way from one to the other ----
     property bool fresh: true                     // not in full view since the app was opened
-    property bool opening: false                  // on its way to full view by itself
+    // "": it stays where it is. "opening": on its way to full view by itself. "returning": the car took full view away for the camera or a call, and has
+    // put the app on the home screen after it: it goes back once that is over
+    property string way: ""
     property int asks: 0                          // how often the unit has been asked for that
     property bool met: false                      // an iPhone has been there since the app was opened
     property int was: 0                           // layoutState before this one
-    property bool returning: false                // the car took full view away for the camera or a call, and has put the app on the home screen after it
     onLayoutStateChanged: {
-        returning = layoutState === 3 && was === 4 && lent > 0
+        if (layoutState === 3 && was === 4 && lent > 0) way = "returning"; else if (way === "returning" || layoutState !== 3) way = ""
         was = layoutState
-        if (returning) { if (lent === 2) goBack.restart(); else if (!justLent.running) stays.restart() }
-        if (layoutState !== 3) opening = false
+        if (way === "returning") { if (lent === 2) goBack.restart(); else if (!justLent.running) stays.restart() }
         if (layoutState === 2) { fresh = true; met = false } else if (car === 2) met = true
         if (layoutState === 4) fresh = false
         else if (layoutState === 3 && fresh) open()
@@ -82,33 +84,34 @@ Item {
     onShownChanged: if (shown) goLive.restart(); else { goLive.stop(); command(2, 0) }
     onCarChanged: {
         if (car !== 2) return
-        steps = false                             // the iPhone has just come: that was the last step
+        if (steps) question = "done"              // the iPhone has just come: that was the last step
         if (shown) goLive.restart()
         if (layoutState === 3 && (fresh || !met)) open()      // as the car's own page does it, but one that comes back leaves the home screen alone
         if (layoutState !== 2) met = true
     }
-    function open() { opening = true; asks = 0; goFull.interval = 400; goFull.restart() }      // the unit is still moving the tile
+    function open() { way = "opening"; asks = 0; goFull.interval = 400; goFull.restart() }      // the unit is still moving the tile
     Timer {
         id: goFull
         onTriggered: {
-            if (!plane.opening || plane.lent === 1) return      // the camera comes first: onLentChanged goes on with it
-            if (plane.asks >= 3) { plane.opening = false; return }
-            plane.asks++; plane.returning = false; plane.fullScreenAsked()
+            if (plane.way !== "opening" || plane.lent === 1) return      // the camera comes first: onLentChanged goes on with it
+            if (plane.asks >= 3) { plane.way = ""; return }
+            plane.asks++; plane.fullScreenAsked()
             interval = 1500; restart()            // in the log of a car the unit was there within 0.3 seconds, 31 times of 31. If it is not, it is asked again
         }
     }
     onLentChanged: {
         if (lent === 1) { justLent.restart(); return }
-        if (opening && !goFull.running) { goFull.interval = 400; goFull.restart() }
-        if (lent === 0) returning = false
-        else if (returning) goBack.restart()      // whichever comes last
+        if (way === "opening" && !goFull.running) { goFull.interval = 400; goFull.restart() }
+        if (way !== "returning") return
+        if (lent === 0) way = ""
+        else goBack.restart()      // whichever comes last
     }
     Timer { id: justLent; interval: 2500 }        // the unit leaves full view by itself 1.3 to 2 seconds after a message has come. Later than this it was the home button
-    Timer { id: goBack; interval: 400; onTriggered: if (plane.returning && plane.layoutState === 3 && plane.lent !== 1) plane.toFull() }
-    Timer { id: stays; interval: 1500; onTriggered: if (plane.lent === 1) plane.returning = false }      // home was pressed during a call: it stays there
+    Timer { id: goBack; interval: 400; onTriggered: if (plane.way === "returning" && plane.layoutState === 3 && plane.lent !== 1) plane.toFull() }
+    Timer { id: stays; interval: 1500; onTriggered: if (plane.lent === 1 && plane.way === "returning") plane.way = "" }      // home was pressed during a call: it stays there
     Timer { id: goLive; interval: 500; onTriggered: if (plane.shown && plane.live < 1 && !plane.waits) plane.show() }
     Timer { id: asked; interval: 1000 }           // until the answer is here, there is no button to press
-    function toFull() { opening = false; returning = false; fullScreenAsked() }
+    function toFull() { way = ""; fullScreenAsked() }
     function show() { asked.restart(); command(2, 1) }
 
     function hex(n) { return (n >>> 0).toString(16).toUpperCase() }
@@ -216,7 +219,7 @@ Item {
             Text { width: parent.width; text: "Show the iPhone's map on the driver display?"; color: T.text; font.pixelSize: 40; wrapMode: Text.WordWrap }
             Text { width: parent.width; text: "It appears between the gauges, behind the steering wheel, while CarPlay stays on this screen."; color: T.text; font.pixelSize: 28; wrapMode: Text.WordWrap }
             Text { width: parent.width; text: "This is still an experiment. It may stutter, freeze or stop CarPlay, and this screen may restart."; color: T.text2; font.pixelSize: 28; wrapMode: Text.WordWrap }
-            Key { objectName: "askYes"; width: parent.width; height: 110; size: 36; label: "Turn it on"; onTapped: { plane.steps = true; plane.answered = true; plane.dimBest() } }
+            Key { objectName: "askYes"; width: parent.width; height: 110; size: 36; label: "Turn it on"; onTapped: { plane.question = "steps"; plane.dimBest() } }
             Key { objectName: "askNo"; width: parent.width; height: 110; size: 36; on: false; label: "Leave it off"; onTapped: { plane.dimOff(); plane.goOn() } }
             Text { width: parent.width; text: "To change it later, unplug the iPhone and open this app."; color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
         }
