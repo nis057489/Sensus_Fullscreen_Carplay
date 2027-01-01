@@ -42,7 +42,10 @@ After that, just open the app.
 
 ## Settings
 
-Unplug the iPhone and open the app. From the tile, tap **Map and two fingers**. Changes take effect when you connect the iPhone again.
+- **IHU 3.0:** press the home button and tap **Settings** in the app's tile. The iPhone can stay connected.
+- **IHU 3.2:** unplug the iPhone, open the app and tap **Settings** in its tile.
+
+What the map shows changes at once, except for the border. That and all else take effect when you connect the iPhone again.
 
 <a id="the-map-on-the-driver-display-experiment"></a>
 ### Map on the driver display

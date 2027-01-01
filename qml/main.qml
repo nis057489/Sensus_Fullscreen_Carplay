@@ -87,6 +87,7 @@ Item {
     Timer { id: asked; interval: 1000 }           // until the answer is here, there is no button to press
     function toFull() { opening = false; returning = false; fullScreenAsked() }
     function show() { asked.restart(); command(2, 1) }
+    function toSettings() { goLive.stop(); if (car === 2) command(2, 0); toFull() }      // with an iPhone there full view would be CarPlay's
 
     property string says: {
         if (car === -3) return "Another CarPlay app is running, and only one can. Uninstall Lysview if you have it, then restart the screen."
@@ -143,7 +144,11 @@ Item {
 
     // what can be chosen: in full view, while CarPlay is not on the screen
     property bool looking: false                  // the page for what the map shows is open
-    onChoicesChanged: if (!choices) looking = false
+    onChoicesChanged: {
+        if (choices) return
+        looking = false
+        if (under === 1 && layoutState === 3 && car === 2) goLive.restart()      // back on the home screen: the next full view is CarPlay's again. Not by way of `away`, which may be a moment behind
+    }
     property bool choices: full && !showing && !setup && car > 0 && live !== 1 && live !== 3 && !goLive.running && !asked.running
 
     Rectangle {
@@ -158,16 +163,17 @@ Item {
         Column {
             id: middle
             visible: !plane.showing && !(plane.setup && plane.full) && !plane.looking
-            anchors.centerIn: parent; anchors.verticalCenterOffset: (plane.freeY - plane.safeY) / 2 - (plane.choices ? choice.height / 2 + 18 : 0)
+            anchors.centerIn: parent; anchors.verticalCenterOffset: (plane.freeY - plane.safeY) / 2 - (plane.choices ? choice.height / 2 + 18 : aside.visible && again.visible ? aside.height / 2 + 12 : 0)
             width: parent.width - 72
             spacing: 32
-            Image { anchors.horizontalCenter: parent.horizontalCenter; width: 64; height: 64; source: "phone.png"; opacity: plane.car === 2 ? 1 : 0.5 }
+            Image { visible: !aside.visible || !again.visible; anchors.horizontalCenter: parent.horizontalCenter; width: 64; height: 64; source: "phone.png"; opacity: plane.car === 2 ? 1 : 0.5 }
             Text {
                 objectName: "says"
                 width: parent.width; horizontalAlignment: Text.AlignHCenter
                 text: plane.says; color: T.text; font.pixelSize: 32; wrapMode: Text.WordWrap
             }
             Key {                                  // only where it does not go on by itself
+                id: again
                 objectName: "again"
                 visible: plane.shown && !plane.setup && (plane.away || !asked.running && !goLive.running) && (plane.car === 2 ? plane.live < 1 || plane.away : plane.car === 1 && !plane.large)
                 width: parent.width; height: 120
@@ -272,13 +278,14 @@ Item {
         }
 
         Key {                                      // the way there from the home screen, where there is no room for it
+            id: aside
             objectName: "toDim"
-            visible: plane.layoutState === 3 && !plane.showing && (plane.setup || plane.car === 1 && plane.large && !goLive.running && !asked.running)
+            visible: plane.layoutState === 3 && !plane.showing && (plane.setup || plane.away && plane.car === 2 || plane.car === 1 && plane.large && !goLive.running && !asked.running)
             x: 36; width: parent.width - 72; height: 72; size: 28
             anchors.bottom: parent.bottom; anchors.bottomMargin: 24
             on: plane.setup
-            label: plane.setup ? "Continue" : "Map and two fingers"
-            onTapped: plane.toFull()
+            label: plane.setup ? "Continue" : "Settings"
+            onTapped: if (plane.setup) plane.toFull(); else plane.toSettings()
         }
 
         Text {
