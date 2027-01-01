@@ -19,7 +19,7 @@ Apple CarPlay in full view on Volvo's Sensus head unit: 748 × 856 pixels instea
 * A Volvo with an **IHU 3.0, 3.1 or 3.2** and CarPlay enabled.
 * **Lysview uninstalled.** Only one of the two can run.
 
-If the app says it doesn't know your car's CarPlay program, [open an issue](https://github.com/nis057489/Sensus_Fullscreen_Carplay/issues) with the number it shows and your IHU version.
+If the app says it doesn't know your car's CarPlay program, [open an issue](https://github.com/nis057489/Sensus_Fullscreen_Carplay/issues) with the line of numbers it shows, or a photo of it, and your IHU version.
 
 ## Install
 

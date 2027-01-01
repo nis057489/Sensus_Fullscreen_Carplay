@@ -175,7 +175,8 @@ place(4); tell(car=1, size=0); wait(1700); look("size left alone"); commands.cle
 for car, why in ((-1, "out of reach"), (-2, "not known yet"), (-3, "Another CarPlay app"), (0, "Looking for")):
     tell(car=car); look("car %d" % car); check(why, why in says() and not button(), (says(), button()))
 place(3); look("tile, Lysview")
-place(4); tell(car=-2, sum=0xD9E75D0D - (1 << 32)); look("unknown"); check("an unknown car: its number is there", "D9E75D0D" in says(), says()); place(3); look("tile, unknown"); check("in the tile too", "D9E75D0D" in says())
+place(4); tell(car=-2, sum=0xD9E75D0D - (1 << 32)); look("unknown"); check("an unknown car: its number is there", "D9E75D0D NONE 0 0" in says(), says())
+tell(like=0x4971FD1F, moved=-16, ui=0xBF124, code=0xA1B2C3D4 - (1 << 32)); look("unknown, its places found"); check("and what a row for it needs", "D9E75D0D 4971FD1F-16 BF124 A1B2C3D4" in says(), says()); place(3); look("tile, unknown"); check("in the tile too", "D9E75D0D 4971FD1F-16 BF124 A1B2C3D4" in says())
 
 # an IHU 3.0 at its first start: the picture is under the page and only in full view, and the map for the driver display is not asked about
 clear = lambda: part("box").property("color").startswith("#00")

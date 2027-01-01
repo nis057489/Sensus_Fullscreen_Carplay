@@ -25,6 +25,10 @@ Item {
     property int layoutState: 0                   // 2: closed on the home screen, 3: open there, 4: full view
     property int car: 0                           // the car's CarPlay program. -3: another app shows CarPlay already, -2: another one than we know, -1: out of reach, 0: not found yet, 1: there, 2: with an iPhone
     property int sum: 0                           // with car -2: the checksum of that program, to be reported
+    property int like: 0                          // with sum, what a new version needs to know that program
+    property int moved: 0
+    property int ui: 0
+    property int code: 0
     property int under: 0                         // 1: an IHU 3.0. It is told before `car` is
     property int size: 0                          // 0: the car's own, 1: full once the iPhone is unplugged, 2: full
     property int live: 0                          // 0: no, 1: the iPhone is asked, 2: its picture is there, 3: it connects once more for the full size (an IHU 3.0), below 0: why it ended
@@ -107,9 +111,12 @@ Item {
     function toFull() { opening = false; returning = false; fullScreenAsked() }
     function show() { asked.restart(); command(2, 1) }
 
+    function hex(n) { return (n >>> 0).toString(16).toUpperCase() }
+    property string report: [hex(sum), like ? hex(like) + (moved < 0 ? "" : "+") + moved : "NONE", hex(ui), hex(code)].join(" ")
+
     property string says: {
         if (car === -3) return "Another CarPlay app is running, and only one can. Uninstall Lysview if you have it, then restart the screen."
-        if (car === -2) return "This car's CarPlay program is not known yet, so nothing was changed. Please report its number, " + (sum >>> 0).toString(16).toUpperCase() + ", and your IHU version."
+        if (car === -2) return "This car's CarPlay program is not known yet, so nothing was changed. Please report your IHU version and this, or a photo of it:\n" + report
         if (car === -1) return "The car's CarPlay program is out of reach. Nothing was changed."
         if (car === 0) return "Looking for the car's CarPlay program."
         if (setup) return "One question before the first start."
