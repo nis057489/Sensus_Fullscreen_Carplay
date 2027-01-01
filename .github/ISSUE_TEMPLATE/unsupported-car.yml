@@ -1,0 +1,47 @@
+name: My car is not supported
+description: The app says that this car's CarPlay program is not known yet
+title: "Unsupported car: "
+labels: ["unsupported car"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use **version 0.8.8 or later**: it shows a line with four parts, and an older one only the first. Without all four we cannot add your car.
+        Look for your number in the [open reports](https://github.com/nis057489/Sensus_Fullscreen_Carplay/issues?q=is%3Aissue+label%3A%22unsupported+car%22) first. If it is there, add your car as a comment.
+  - type: input
+    id: line
+    attributes:
+      label: The line that the app shows
+      description: All four parts. You can add a photo of it below.
+      placeholder: 78D72916 4971FD1F-16 BF124 7FC789C7
+    validations:
+      required: true
+  - type: dropdown
+    id: ihu
+    attributes:
+      label: IHU version
+      description: In Homebrew, tap the "i" at the top right.
+      options: ["3.0", "3.1", "3.2", "I don't know"]
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Car, model year and market
+      placeholder: XC90, 2019, Europe
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of CarPlay Full
+      placeholder: 0.8.9
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Photo and logs
+      description: |
+        The logs help a lot, as they show where your car's program differs. Make a folder named `CarPlay-logs` on a USB stick, plug it in with the app open, and drop the files here.
+        Please do not attach files of the car itself, such as DiPO.exe.
