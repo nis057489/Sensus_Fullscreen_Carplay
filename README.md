@@ -7,7 +7,7 @@ Apple CarPlay in full view on Volvo's Sensus head unit: 748 × 856 pixels instea
 * Optional: the iPhone's map on the driver display.
 * Optional: pinch to zoom.
 
-| Settings | What the map shows | Tile on the home screen |
+| Settings | DIM Settings | Tile on the home screen |
 |---|---|---|
 | ![Switches for the map on the driver display and for two fingers](docs/settings.png) | ![Choices for the map, the next turn, the border, the time of arrival and the zoom](docs/map-settings.png) | ![Connect the iPhone, and a button to the settings](docs/tile.png) |
 
