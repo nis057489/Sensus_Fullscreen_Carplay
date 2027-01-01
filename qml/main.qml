@@ -36,11 +36,12 @@ Item {
     property int mapArrival: 0                    // 1: without the time of arrival
     property int mapZoom: 0                       // steps closer, or below 0 further away
     property int mapSize: 0                       // the border around the turns: 0 as ever, 1 thinner, 2 thinnest. The iPhone draws all it writes there smaller with it
+    property int mapTheme: 0                      // the driver display's theme, as the driver has chosen it here too: a place in `themes`
     property int route: 0                         // who guides a route: 0 nobody, 1 the iPhone, 2 the car's own navigation, which ends the iPhone's
     property int pinch: 0                         // two fingers on CarPlay: 0 off, 1 waits for the iPhone, 2 it has to be connected again, 3 on; -1: not on this unit, -2: not with this iPhone (PINCH_ in carplay_core.h)
     property int lent: 0                          // 1: the reversing camera, a call or a dark screen has the screen, 2: for three seconds after that
     signal fullScreenAsked()
-    signal command(int what, int value)           // 1: the full size, from the iPhone's next connection on; 2: show CarPlay, 0 ends it; 3: a finger comes down on it; 4: the map on the driver display, 30 or 60 a second, 0 off; 5: 1 the video chip decodes it, 0 the processor; 6: 2 or 1 fingers; 7 to 11: mapShow to mapSize
+    signal command(int what, int value)           // 1: the full size, from the iPhone's next connection on; 2: show CarPlay, 0 ends it; 3: a finger comes down on it; 4: the map on the driver display, 30 or 60 a second, 0 off; 5: 1 the video chip decodes it, 0 the processor; 6: 2 or 1 fingers; 7 to 12: mapShow to mapTheme
     property bool large: size === 1 || size === 2 // what is wanted
     property bool full: layoutState === 4
     property bool shown: layoutState === 3 || layoutState === 4      // not by way of `full`, which may be a moment behind
@@ -142,8 +143,9 @@ Item {
     }
 
     // what can be chosen: in full view, while CarPlay is not on the screen
-    property bool looking: false                  // the page for what the map shows is open
-    onChoicesChanged: if (!choices) looking = false
+    property string page: ""                      // what is open of it: "" the choices themselves, "look" what the map shows, "theme" the driver display's theme
+    onChoicesChanged: if (!choices) page = ""
+    property variant themes: ["Minimalistic", "Glass", "Performance", "Chrome Rings"]      // as the car calls them. The first one covers least of the map
     property bool choices: full && !showing && !setup && car > 0 && live !== 1 && live !== 3 && !goLive.running && !asked.running
 
     Rectangle {
@@ -157,7 +159,7 @@ Item {
 
         Column {
             id: middle
-            visible: !plane.showing && !(plane.setup && plane.full) && !plane.looking
+            visible: !plane.showing && !(plane.setup && plane.full) && plane.page === ""
             anchors.centerIn: parent; anchors.verticalCenterOffset: (plane.freeY - plane.safeY) / 2 - (plane.choices ? choice.height / 2 + 18 : 0)
             width: parent.width - 72
             spacing: 32
@@ -210,7 +212,7 @@ Item {
 
         Column {
             id: choice
-            visible: plane.choices && !plane.looking
+            visible: plane.choices && plane.page === ""
             x: 36; width: parent.width - 72
             anchors.bottom: parent.bottom; anchors.bottomMargin: 36
             spacing: 24
@@ -221,12 +223,12 @@ Item {
                 on: plane.dim > 0 || plane.dim < -3
                 onChosen: if (yes) plane.dimBest(); else plane.dimOff()
             }
-            Key {
-                objectName: "toLook"
+            Row {
                 visible: plane.dim > 0
-                width: parent.width; height: 72; size: 28
-                label: "What the map shows"
-                onTapped: plane.looking = true
+                width: parent.width
+                spacing: 12
+                Key { objectName: "toLook"; width: (parent.width - 12) / 2; height: 72; size: 28; label: "What the map shows"; onTapped: plane.page = "look" }
+                Key { objectName: "toTheme"; width: (parent.width - 12) / 2; height: 72; size: 28; label: "Driver display theme"; onTapped: plane.page = "theme" }
             }
             Choice {
                 objectName: "pinchPart"
@@ -239,7 +241,7 @@ Item {
 
         Column {
             objectName: "look"
-            visible: plane.choices && plane.looking
+            visible: plane.choices && plane.page === "look"
             anchors.centerIn: parent
             width: parent.width - 72
             spacing: 24
@@ -268,7 +270,27 @@ Item {
                 }
             }
             Text { width: parent.width; text: "A thinner border makes the turns and their text smaller too, from the next time the iPhone connects. Made for Apple Maps. Google Maps may ignore all but the zoom, Waze has no zoom."; color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
-            Key { objectName: "lookDone"; width: parent.width; height: 96; size: 32; label: "Done"; onTapped: plane.looking = false }
+            Key { objectName: "lookDone"; width: parent.width; height: 96; size: 32; label: "Done"; onTapped: plane.page = "" }
+        }
+
+        Column {
+            objectName: "theme"
+            visible: plane.choices && plane.page === "theme"
+            anchors.centerIn: parent
+            width: parent.width - 72
+            spacing: 32
+            Text { width: parent.width; text: "Driver display theme"; color: T.text; font.pixelSize: 40 }
+            Text { width: parent.width; text: "Choose the theme that is set in the car, under Settings, My Car, Displays."; color: T.text; font.pixelSize: 28; wrapMode: Text.WordWrap }
+            Grid {
+                columns: 2; spacing: 12
+                Repeater {
+                    model: plane.themes
+                    Key { objectName: "theme" + index; width: (box.width - 84) / 2; height: 110; size: 32; on: plane.mapTheme === index; label: modelData; onTapped: plane.command(12, index) }
+                }
+            }
+            Text { width: parent.width; text: "Each theme covers a different part of the map. This fits the map to yours, so that you can see all that matters. If you change the theme in the car, change it here too."; color: T.text2; font.pixelSize: 28; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: "It counts from the iPhone's next connection on."; color: T.text2; font.pixelSize: 28; wrapMode: Text.WordWrap }
+            Key { objectName: "themeDone"; width: parent.width; height: 96; size: 32; label: "Done"; onTapped: plane.page = "" }
         }
 
         Key {                                      // the way there from the home screen, where there is no room for it

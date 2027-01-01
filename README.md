@@ -55,6 +55,8 @@ This is experimental: it can stutter, or stop CarPlay.
 
 **What the map shows** (version 0.8.3 and later) lets you choose the map, the turns or both, where the next turn sits, the border around it, the time of arrival and the zoom. These are made for Apple Maps. Google Maps may ignore all but the zoom, and Waze has no zoom.
 
+**Driver display theme:** each theme of the car covers a different part of the map. Choose the one that is set in your car, then connect the iPhone again. The next turn and the time of arrival then keep clear of it. If you change the theme in the car, change it here too.
+
 Not every wireless adapter passes the map on. These were tried, on an **IHU 3.2 only**, and need version 0.6.17 or later:
 
 | Wireless adapter | Map on the driver display |

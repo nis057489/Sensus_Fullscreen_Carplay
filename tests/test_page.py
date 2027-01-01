@@ -193,7 +193,11 @@ tell(mapShow=1, mapArrival=1, mapZoom=-5); look("map look, map only"); check("th
 tap("further"); did("no further than five"); tell(mapZoom=1); check("one step", part("zoomSays").property("text") == "+1"); tell(mapSize=1); check("the thinner border is on", part("border1").property("on") and not part("border0").property("on"))
 tell(mapShow=2); look("map look, turns only"); check("a turn alone has no zoom", not shown("closer")); tap("lookDone"); check("and back", shown("dimPart") and not shown("look"))
 tap("toLook"); tell(car=2); wait(1300); check("an iPhone comes: the page goes", not shown("look")); tell(car=1); wait(1200); check("and is not there afterwards", not shown("look") and shown("dimPart"))
-tell(mapShow=0, mapArrival=0, mapZoom=0, mapSize=0, dim=dim_, dimRate=rate_); commands.clear(); full.clear()
+# the driver display's theme
+look("map theme, the way there"); check("the way to the theme is beside it", shown("toTheme")); tap("toTheme"); look("map theme"); check("its page is there alone", shown("theme") and not shown("dimPart") and not shown("look") and not says() and not button())
+check("the first is on, and no other", [part("theme%d" % i).property("on") for i in range(4)] == [True, False, False, False]); commands.clear(); tap("theme2"); did("a choice is told", (12, 2)); tell(mapTheme=2); check("and on", part("theme2").property("on") and not part("theme0").property("on"))
+tap("themeDone"); check("and back", shown("dimPart") and not shown("theme")); tap("toTheme"); tell(car=2); wait(1300); check("an iPhone comes: it goes", not shown("theme")); tell(car=1, mapTheme=0); wait(1200); check("for good", not shown("theme") and shown("dimPart")); tell(dim=0); check("without the map there is no theme to choose", not shown("toTheme")); tell(dim=1)
+tell(mapShow=0, mapArrival=0, mapZoom=0, mapSize=0, mapTheme=0, dim=dim_, dimRate=rate_); commands.clear(); full.clear()
 tell(car=2); wait(700); tell(live=1); check("while CarPlay opens it is not there", not shown("dimPart")); tell(live=2, pictureHeight=856); check("nor over the picture", not shown("dimPart"))
 tell(live=0, pictureHeight=0, car=1); wait(1200); place(3); commands.clear(); full.clear()
 tell(car=2); wait(600); did("the iPhone comes: CarPlay by itself", (2, 1)); asked("in the tile, if that was open for long", 0)
