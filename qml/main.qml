@@ -333,14 +333,14 @@ Item {
             visible: plane.choices && plane.page === "report"
             anchors.centerIn: parent
             width: parent.width - 72
-            spacing: 22
+            spacing: 18
             Text { width: parent.width; text: plane.tr("Report an adapter"); color: T.text; font.pixelSize: 40; wrapMode: Text.WordWrap }
             Text { width: parent.width; text: plane.tr("Take a photo of this page. Then scan the code, which opens a form, and put the photo there."); color: T.text; font.pixelSize: 26; wrapMode: Text.WordWrap }
-            Text { objectName: "reportLine"; width: parent.width; text: plane.hex(plane.sum) + (plane.device ? "\n" + plane.device : ""); color: T.text; font.pixelSize: 26; wrapMode: Text.Wrap }
+            Text { objectName: "reportLine"; width: parent.width; text: plane.hex(plane.sum) + (plane.device ? "\n" + plane.device : ""); color: T.text; font.pixelSize: text.length > 100 ? 18 : 26; wrapMode: Text.Wrap }
             Text { objectName: "reportSays"; visible: text !== ""; width: parent.width; text: plane.tr(plane.reportSays); color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
             Image { anchors.horizontalCenter: parent.horizontalCenter; width: 246; height: 246; source: "report.png"; smooth: false }
             Text { width: parent.width; text: plane.tr("Please add the logs too. Make a folder named CarPlay-logs on a USB stick, and plug it in."); color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
-            Key { objectName: "reportDone"; width: parent.width; height: 84; size: 32; label: "Done"; onTapped: plane.page = "" }
+            Key { objectName: "reportDone"; width: parent.width; height: 72; size: 32; label: "Done"; onTapped: plane.page = "" }
         }
 
         Key {                                      // the way there from the home screen, where there is no room for it
