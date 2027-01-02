@@ -1,7 +1,7 @@
 name: My wireless adapter does not work well
 description: CarPlay works by cable, but not as it should through an adapter
 title: "Adapter: "
-labels: ["wireless adapter", "needs info"]
+labels: ["wireless adapter", "adapter quirk", "needs info"]
 body:
   - type: markdown
     attributes:
