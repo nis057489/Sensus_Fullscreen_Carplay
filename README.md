@@ -117,6 +117,17 @@ The following results apply to IHU 3.2 and CarPlay Full version 0.6.17 or later.
 
 If you experience connectivity problems, try a wired connection or disable instrument cluster navigation.
 
+#### Report an adapter
+
+Adapters behave differently, and CarPlay Full adjusts to what each one does. If yours does not work well, please [report it](https://github.com/nis057489/Sensus_Fullscreen_Carplay/issues/new?template=adapter.yml):
+
+1. On an IHU 3.2, turn on **Map on the driver display** in the settings, then connect through the adapter once. The map does not have to appear.
+2. Unplug the adapter, open the settings again and tap **Report an adapter**.
+3. Take a photo of that page, then scan its code to open the form.
+4. Add the logs, as described under [Reporting issues](#reporting-issues).
+
+An IHU 3.0 cannot read what the adapter is, so the logs matter most there. The page shows the model and versions that the adapter reports, never its name or address. The [technical documentation](https://github.com/nis057489/Sensus-CarPlay-Core/blob/main/docs/adapters.md) explains how adapters are handled.
+
 ### Multitouch
 
 Enable two-finger gestures to use pinch-to-zoom in compatible applications.

@@ -1,0 +1,60 @@
+name: My wireless adapter does not work well
+description: CarPlay works by cable, but not as it should through an adapter
+title: "Adapter: "
+labels: ["wireless adapter", "adapter quirk", "needs info"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Adapters behave differently, and we can only adjust to what we have seen. The app's settings have a page **Report an adapter** with what is asked for here. If your version does not have it, leave that field empty: the logs help most.
+  - type: input
+    id: adapter
+    attributes:
+      label: Adapter, and its firmware
+      description: Maker and model, as on the box. The firmware is usually on the adapter's own page.
+      placeholder: Ottocast U2-Air Pro, 26042313.2702.2
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: What the app shows under "Report an adapter"
+      description: |
+        Or add a photo of that page below. With an IHU 3.2, first turn on the map on the driver display and connect through the adapter once. An IHU 3.0 only shows the first part.
+      placeholder: 4971FD1F, adapter, model "...", build "...", version "..."
+  - type: dropdown
+    id: ihu
+    attributes:
+      label: IHU version
+      description: In Homebrew, tap the "i" at the top right.
+      options: ["3.0", "3.1", "3.2", "I don't know"]
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Car, model year and market
+      placeholder: XC60, 2020, Europe
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of CarPlay Full
+      placeholder: 0.8.9
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: What you did, what you saw, and how often. Does the same work by cable?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and photos
+      description: |
+        Make a folder named `CarPlay-logs` on a USB stick, and plug it in with the app open, soon after it happened. Drop the files here, and say at what time it happened. A second log with the cable shows what is different.
+        Hide anything private in photos, such as addresses on the map.

@@ -25,7 +25,8 @@ Item {
     property int freeY: 0                         // on the home screen the unit takes the touches above this
     property int layoutState: 0                   // 2: closed on the home screen, 3: open there, 4: full view
     property int car: 0                           // the car's CarPlay program. -3: another app shows CarPlay already, -2: another one than we know, -1: out of reach, 0: not found yet, 1: there, 2: with an iPhone
-    property int sum: 0                           // with car -2: the checksum of that program, to be reported
+    property int sum: 0                           // the checksum of the car's CarPlay program, to be reported
+    property string device: ""                    // what was connected last, and what it said of itself: carplay_device
     property int like: 0                          // with sum, what a new version needs to know that program
     property int moved: 0
     property int ui: 0
@@ -141,6 +142,10 @@ Item {
     function hex(n) { return (n >>> 0).toString(16).toUpperCase() }
     property string report: [hex(sum), like ? hex(like) + (moved < 0 ? "" : "+") + moved : "NONE", hex(ui), hex(code)].join(" ")
 
+    // Only an IHU 3.2 can read what an adapter says of itself, and only with the map turned on
+    property string reportSays: device.indexOf("model") >= 0 ? "" : under ? "An IHU 3.0 cannot read what the adapter is. So the logs are what helps."
+        : "It is not known yet what the adapter is. Turn on the map on the driver display, connect through the adapter, and come back here."
+
     property string says: {
         if (car === -3) return "Another CarPlay app is running, and only one can. Uninstall Lysview if you have it, then restart the screen."
         if (car === -2) return "This car's CarPlay program is not known yet, so nothing was changed. Please report your IHU version and this, or a photo of it:\n" + report
@@ -195,8 +200,8 @@ Item {
     }
 
     // what can be chosen: in full view, while CarPlay is not on the screen
-    property bool looking: false                  // the page for what the map shows is open
-    onChoicesChanged: if (!choices) looking = false
+    property string page: ""                      // what is open of it: "" the choices themselves, "look" what the map shows, "report" what somebody needs who reports an adapter
+    onChoicesChanged: if (!choices) page = ""
     property bool choices: full && !showing && !setup && car > 0 && live !== 1 && live !== 3 && !goLive.running && !asked.running
 
     Rectangle {
@@ -210,7 +215,7 @@ Item {
 
         Column {
             id: middle
-            visible: !plane.showing && !(plane.setup && plane.full) && !plane.looking
+            visible: !plane.showing && !(plane.setup && plane.full) && plane.page === ""
             anchors.centerIn: parent; anchors.verticalCenterOffset: (plane.freeY - plane.safeY) / 2 - (plane.choices ? choice.height / 2 + 18 : 0)
             width: parent.width - 72
             spacing: 32
@@ -263,7 +268,7 @@ Item {
 
         Column {
             id: choice
-            visible: plane.choices && !plane.looking
+            visible: plane.choices && plane.page === ""
             x: 36; width: parent.width - 72
             anchors.bottom: parent.bottom; anchors.bottomMargin: 36
             spacing: 24
@@ -274,12 +279,11 @@ Item {
                 on: plane.dim > 0 || plane.dim < -3
                 onChosen: if (yes) plane.dimBest(); else plane.dimOff()
             }
-            Key {
-                objectName: "toLook"
-                visible: plane.dim > 0
-                width: parent.width; height: 72; size: 28
-                label: "What the map shows"
-                onTapped: plane.looking = true
+            Row {
+                width: parent.width
+                spacing: 12
+                Key { objectName: "toLook"; visible: plane.dim > 0; width: (parent.width - 12) / 2; height: 72; size: 26; label: "What the map shows"; onTapped: plane.page = "look" }
+                Key { objectName: "toReport"; width: plane.dim > 0 ? (parent.width - 12) / 2 : parent.width; height: 72; size: 26; label: "Report an adapter"; onTapped: plane.page = "report" }
             }
             Choice {
                 objectName: "pinchPart"
@@ -292,7 +296,7 @@ Item {
 
         Column {
             objectName: "look"
-            visible: plane.choices && plane.looking
+            visible: plane.choices && plane.page === "look"
             anchors.centerIn: parent
             width: parent.width - 72
             spacing: 24
@@ -321,7 +325,22 @@ Item {
                 }
             }
             Text { width: parent.width; text: plane.tr("A thinner border makes the turns and their text smaller too, from the next time the iPhone connects. Made for Apple Maps. Google Maps may ignore all but the zoom, Waze has no zoom."); color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
-            Key { objectName: "lookDone"; width: parent.width; height: 96; size: 32; label: "Done"; onTapped: plane.looking = false }
+            Key { objectName: "lookDone"; width: parent.width; height: 96; size: 32; label: "Done"; onTapped: plane.page = "" }
+        }
+
+        Column {
+            objectName: "report"
+            visible: plane.choices && plane.page === "report"
+            anchors.centerIn: parent
+            width: parent.width - 72
+            spacing: 18
+            Text { width: parent.width; text: plane.tr("Report an adapter"); color: T.text; font.pixelSize: 40; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: plane.tr("Take a photo of this page. Then scan the code, which opens a form, and put the photo there."); color: T.text; font.pixelSize: 26; wrapMode: Text.WordWrap }
+            Text { objectName: "reportLine"; width: parent.width; text: plane.hex(plane.sum) + (plane.device ? "\n" + plane.device : ""); color: T.text; font.pixelSize: text.length > 100 ? 18 : 26; wrapMode: Text.Wrap }
+            Text { objectName: "reportSays"; visible: text !== ""; width: parent.width; text: plane.tr(plane.reportSays); color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
+            Image { anchors.horizontalCenter: parent.horizontalCenter; width: 246; height: 246; source: "report.png"; smooth: false }
+            Text { width: parent.width; text: plane.tr("Please add the logs too. Make a folder named CarPlay-logs on a USB stick, and plug it in."); color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
+            Key { objectName: "reportDone"; width: parent.width; height: 72; size: 32; label: "Done"; onTapped: plane.page = "" }
         }
 
         Key {                                      // the way there from the home screen, where there is no room for it

@@ -91,6 +91,15 @@
   "Continue": "继续",
   "Map and two fingers": "地图和双指操作",
   "For the full size, unplug the iPhone and connect it again.": "要使用全尺寸，请断开 iPhone 后重新连接。",
-  "If it stays small, restart the screen without the iPhone.": "如果画面仍然较小，请在不连接 iPhone 的情况下重启屏幕。"
+  "If it stays small, restart the screen without the iPhone.": "如果画面仍然较小，请在不连接 iPhone 的情况下重启屏幕。",
+  "Report an adapter": "报告适配器",
+  "Take a photo of this page.": "请拍下此页面。",
+  "Then scan the code, which opens a form, and put the photo there.": "然后扫描二维码打开表单，并在其中附上照片。",
+  "Please add the logs too.": "请同时附上日志。",
+  "Make a folder named CarPlay-logs on a USB stick, and plug it in.": "在 U 盘上新建名为 CarPlay-logs 的文件夹，然后插入 U 盘。",
+  "An IHU 3.0 cannot read what the adapter is.": "IHU 3.0 无法读取适配器信息。",
+  "So the logs are what helps.": "因此需要日志。",
+  "It is not known yet what the adapter is.": "尚不清楚是什么适配器。",
+  "Turn on the map on the driver display, connect through the adapter, and come back here.": "打开驾驶员显示屏上的地图，通过适配器连接，然后回到这里。"
  }
 }

@@ -90,6 +90,15 @@
   "Continue": "계속",
   "Map and two fingers": "지도 및 두 손가락 터치",
   "For the full size, unplug the iPhone and connect it again.": "전체 화면을 사용하려면 iPhone을 분리했다가 다시 연결하세요.",
-  "If it stays small, restart the screen without the iPhone.": "화면이 계속 작게 표시되면 iPhone을 분리한 상태에서 화면을 다시 시작하세요."
+  "If it stays small, restart the screen without the iPhone.": "화면이 계속 작게 표시되면 iPhone을 분리한 상태에서 화면을 다시 시작하세요.",
+  "Report an adapter": "어댑터 신고",
+  "Take a photo of this page.": "이 화면을 사진으로 찍으세요.",
+  "Then scan the code, which opens a form, and put the photo there.": "그런 다음 코드를 스캔하여 양식을 열고 사진을 첨부하세요.",
+  "Please add the logs too.": "로그도 함께 첨부해 주세요.",
+  "Make a folder named CarPlay-logs on a USB stick, and plug it in.": "USB 메모리에 CarPlay-logs 폴더를 만들고 연결하세요.",
+  "An IHU 3.0 cannot read what the adapter is.": "IHU 3.0은 어떤 어댑터인지 읽을 수 없습니다.",
+  "So the logs are what helps.": "그래서 로그가 도움이 됩니다.",
+  "It is not known yet what the adapter is.": "어떤 어댑터인지 아직 알 수 없습니다.",
+  "Turn on the map on the driver display, connect through the adapter, and come back here.": "계기판에 지도 표시를 켜고 어댑터로 연결한 다음 여기로 돌아오세요."
  }
 }

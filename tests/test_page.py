@@ -135,6 +135,12 @@ for live in (-1, -2, -3, -4): tell(car=2, live=live); wait(1100); look("all of i
 tell(car=1, live=0); wait(1100); commands.clear(); full.clear()
 # what the map shows
 dim_, rate_ = page.get("dim"), page.get("dimRate")
+# what somebody needs who reports an adapter
+tell(dim=0, sum=0x4971FD1F, device=""); commands.clear(); check("the way to the report is there, also without the map", shown("toReport")); tap("toReport"); look("report, nothing known")
+check("the report has the page to itself", shown("report") and not shown("dimPart") and not shown("look") and not says() and not button()); check("the car's program is in it", part("reportLine").property("text") == "4971FD1F", part("reportLine").property("text"))
+check("and what to do as the adapter is not known yet", "Turn on the map" in part("reportSays").property("text")); tell(under=1); check("a 3.0 cannot know it", "logs" in part("reportSays").property("text")); tell(under=0)
+tell(device='adapter, model "Test1,1", build "B7", version "1"'); look("report"); check("known: that is there as it is, and nothing is left to do", part("reportLine").property("text") == '4971FD1F\nadapter, model "Test1,1", build "B7", version "1"' and not shown("reportSays")); tap("reportDone"); did("it only shows"); check("and back", shown("dimPart") and not shown("report"))
+tap("toReport"); tell(car=2); wait(1300); check("an iPhone comes: the report goes", not shown("report")); tell(car=1); wait(1200); check("for good", not shown("report") and shown("dimPart"))
 tell(dim=0); check("without the map there is nothing to choose for it", not shown("toLook")); tell(dim=1, dimRate=60); commands.clear(); look("map look, the way there"); tap("toLook"); look("map look")
 check("its page is there alone", shown("look") and not shown("dimPart") and not says() and part("show0").property("on") and part("card0").property("on") and part("zoomSays").property("text") == "0" and part("border0").property("on"))
 tap("show1"); tap("card2"); tap("arrival1"); tap("border2"); tap("closer"); tap("further"); did("each choice is told", (7, 1), (8, 2), (9, 1), (11, 2), (10, 1), (10, -1))
