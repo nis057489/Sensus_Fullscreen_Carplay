@@ -3,7 +3,7 @@
 It works as in [Homebrew](https://github.com/aaayd/SPAppstore/blob/main/docs/translating.md): the app is written in English, and each other language is
 one file, `qml/lang/<id>.json`. A text that a file does not have is shown in English. All the files come with the app, as it has no connection of its own.
 
-German, Polish and Chinese (simplified and traditional) are AI-generated drafts that no native speaker has reviewed yet, and so is the page **Report an adapter** in Spanish and Korean. Corrections are welcome.
+German, Polish, Romanian and Chinese (simplified and traditional) are AI-generated drafts that no native speaker has reviewed yet, and so is the page **Report an adapter** in Spanish and Korean. Corrections are welcome.
 
 ## Which language is shown
 
