@@ -9,6 +9,7 @@ concurrency:                         # a newer push ends the tests of the older 
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository      # a branch of ours is tested as it is pushed, not a second time for its pull request
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -47,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
+        shard: [1/8, 2/8, 3/8, 4/8, 5/8, 6/8, 7/8, 8/8]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -71,6 +72,10 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [test_languages, test_page]      # in the Qt that the unit has
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,11 +90,10 @@ jobs:
           name: build
           path: build
       - run: python3 tools/translations.py   # fails for a broken file, not for a missing text
-      - run: python3 tests/test_languages.py
-      - run: python3 tests/test_page.py      # in the Qt that the unit has
+      - run: python3 tests/${{ matrix.test }}.py
 
   tests:                             # one result for all of them
-    if: always()
+    if: always() && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository)
     needs: [build, unit, page]
     runs-on: ubuntu-latest
     timeout-minutes: 2
