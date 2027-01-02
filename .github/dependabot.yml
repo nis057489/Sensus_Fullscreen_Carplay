@@ -1,0 +1,11 @@
+# Offers newer versions of the actions in the workflows, once a month and in one pull request.
+# CarPlay Core is not in here on purpose: which commit of it is used is decided by hand, after it has run in a car.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
