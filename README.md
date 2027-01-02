@@ -314,7 +314,7 @@ AI-assisted software development was used extensively throughout the project.
 
 Thank you to the Volvo owners and community contributors who provide compatibility reports, testing and feedback.
 
-## Star History
+## Stargazers
 
 <a href="https://www.star-history.com/?repos=nis057489%2Fsensus-carplay-fullscreen&type=date&legend=top-left">
  <picture>
