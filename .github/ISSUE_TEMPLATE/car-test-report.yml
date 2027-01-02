@@ -50,6 +50,12 @@ body:
       label: Wireless adapter and its firmware
       description: Only if you used one.
       placeholder: Carlinkit Mini Ultra 3, 26060818.7115.2
+  - type: input
+    id: device
+    attributes:
+      label: What the app shows under "Report an adapter"
+      description: Only with an adapter, and only if your version has that page in its settings. You can add a photo of it below.
+      placeholder: 4971FD1F, adapter, model "...", build "...", version "..."
   - type: checkboxes
     id: works
     attributes:

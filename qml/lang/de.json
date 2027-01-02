@@ -90,6 +90,15 @@
   "Continue": "Weiter",
   "Map and two fingers": "Karte und zwei Finger",
   "For the full size, unplug the iPhone and connect it again.": "Für die volle Größe trenne das iPhone und verbinde es erneut.",
-  "If it stays small, restart the screen without the iPhone.": "Bleibt es klein, starte den Bildschirm ohne das iPhone neu."
+  "If it stays small, restart the screen without the iPhone.": "Bleibt es klein, starte den Bildschirm ohne das iPhone neu.",
+  "Report an adapter": "Adapter melden",
+  "Take a photo of this page.": "Mach ein Foto von dieser Seite.",
+  "Then scan the code, which opens a form, and put the photo there.": "Scanne dann den Code, der ein Formular öffnet, und füge das Foto dort ein.",
+  "Please add the logs too.": "Bitte füge auch die Protokolle hinzu.",
+  "Make a folder named CarPlay-logs on a USB stick, and plug it in.": "Lege auf einem USB-Stick einen Ordner namens CarPlay-logs an und stecke ihn ein.",
+  "An IHU 3.0 cannot read what the adapter is.": "Eine IHU 3.0 kann nicht auslesen, was für ein Adapter es ist.",
+  "So the logs are what helps.": "Deshalb helfen die Protokolle.",
+  "It is not known yet what the adapter is.": "Es ist noch nicht bekannt, was für ein Adapter es ist.",
+  "Turn on the map on the driver display, connect through the adapter, and come back here.": "Schalte die Karte im Fahrerdisplay ein, verbinde dich über den Adapter und komm hierher zurück."
  }
 }
