@@ -15,7 +15,7 @@ CarPlay Full extends the existing CarPlay implementation to use the available di
 - Multitouch gestures, including pinch-to-zoom.
 - Wired and compatible wireless CarPlay connectivity.
 - Support for multiple IHU hardware and software generations.
-- Language localization including: English, German, Polish, Chinese, and more.
+- Available in several languages.
 
 > [!CAUTION]
 > CarPlay Full is unofficial third-party software. It is provided without warranty and is used at your own risk. Install and configure the application only while the vehicle is safely parked.
@@ -125,17 +125,9 @@ Apple Maps requires iOS 26 for this functionality.
 
 ### Localisation
 
-CarPlay Full supports:
+CarPlay Full is available in several languages, see [`qml/lang`](qml/lang). It follows the language configured in Homebrew or the language reported by the head unit, and is in English if it has no translation for it.
 
-- English
-- German
-- Polish
-- Simplified Chinese
-- Traditional Chinese
-
-The application follows the language configured in Homebrew or the language reported by the head unit.
-
-Translation contributions are welcome.
+Translation contributions are welcome: see [translating](docs/translating.md).
 
 ## Architecture
 
