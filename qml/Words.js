@@ -2,7 +2,7 @@
 // (tr() in main.qml). So the English text is the key in lang/<id>.json, see docs/translating.md. What has no translation is shown in English.
 .pragma library
 
-var LANGUAGES = ["de", "ko", "pl", "zh-Hans", "zh-Hant"]       // the files in lang/, as the page cannot list a folder
+var LANGUAGES = ["de", "es", "ko", "pl", "zh-Hans", "zh-Hant"]       // the files in lang/, as the page cannot list a folder
 
 function say(file, text) {
     if (file.words.hasOwnProperty(text)) return file.words[text]
