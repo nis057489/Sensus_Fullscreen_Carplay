@@ -41,20 +41,16 @@ If your CarPlay software version is not recognised, please open an issue with th
 CarPlay Full is available through [Homebrew](https://github.com/aaayd/SPAppstore), a community-maintained application store for Volvo Sensus.
 
 1. Open Homebrew.
-2. Navigate to **Repositories > Add repository**.
-3. Add the following repository:
-
-   ```
-   nis057489/SPAppstore-Repo
-   ```
-
-4. Install **CarPlay Full**.
+2. Install **CarPlay Full**.
 
 To access experimental builds, use:
 
-```
-nis057489/SPAppstore-Repo@testing
-```
+1. Navigate to **Repositories > Add repository**.
+2. Add the following repository:
+
+   ```
+   nis057489/SPAppstore-Repo@testing
+   ```
 
 ### USB installation
 
